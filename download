@@ -1,0 +1,9 @@
+load("E:/Projects/Depmap_22Q4_cors.RData")
+Depmap.rnaseq["TM4SF4", c("HT29")]
+Depmap.rnaseq["TM4SF4", c("HT29", "ASPC1")]
+Depmap.rnaseq["TM4SF4", c("HT29", "ASPC1", "A431")]
+Depmap.rnaseq["UPK3B", c("HT29", "ASPC1", "A431")]
+Depmap.rnaseq["UPK3B", c("BXPC3", "ASPC1", "A431")]
+Depmap.rnaseq["UPK3B", c("BXPC3", "ASPC1", "A431", "HT1376")]
+Depmap.rnaseq["CDH17", c("ASPC1", "HT29")]
+sort(Depmap.rnaseq["CDH17", ], decreasing = T)[1:50]

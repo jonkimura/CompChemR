@@ -1,0 +1,2 @@
+py_install("deepchem", pip = T)
+dc <- import("deepchem")

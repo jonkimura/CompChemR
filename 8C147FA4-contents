@@ -1,0 +1,22 @@
+
+prep_ligands_meeko <- function(smiles, folder){
+  pligs <- sapply(smiles, function(x){
+    lig <- rdk$Chem$MolFromSmiles(x)
+    plig <- rdk$Chem$AddHs(lig)
+  })
+  
+  mprep <- meeko$MoleculePreparation()
+  result <- list()
+  for(i in 1:length(pligs)){
+    rdk$Chem$AllChem$EmbedMolecule(pligs[[i]])
+    mm <- mprep$prepare(pligs[[i]])
+    if(!missing(folder)){
+      mprep$write_pdbqt_file(paste0(folder, "/", names(smiles)[i], ".pdbqt"), mm)
+    }
+    result[[i]] <- mm
+  }
+  names(result) <- names(smiles)
+  return(result)
+}
+
+

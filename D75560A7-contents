@@ -1,0 +1,22 @@
+folder <- "D:/docking/ligands/out"
+files <- list.files(folder, "*.txt")
+
+read.vina <- function(x, n = 2){
+  res <- scan(x, sep = "\n", what = 'c')
+  count <- which(startsWith(res, "-----+")) + 1
+  as.matrix(read.table(text = paste(res[count:(count+n)], sep = "\n")))
+}
+
+
+get_vina_results <- function(folder, n = 2){
+  files <- list.files(folder, "*.txt")
+  res <- lapply(files, function(x) {
+    t <- read.vina(paste(folder, x, sep = "/"))[1:n,2]
+    f <- strsplit(x, split = ".", fixed = T)[[1]][1]
+    f <- paste(f, 1:n, sep = "_")
+    names(t) <- f
+    t
+  })
+  unlist(res)
+}
+

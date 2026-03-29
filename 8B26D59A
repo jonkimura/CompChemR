@@ -1,0 +1,8 @@
+pat <- findMCS(mols[1:5], smiles = F)
+pat <- chem$MolFromSmarts(pat$smartsString)
+plot_mol(pat, smiles = F)
+
+ms <- sapply(mols, function(x) x$HasSubstructMatch(pat))
+ms <- mols[ms]
+plot_mols(ms, smiles = F, grid = c(2,4), ref = pat)
+
